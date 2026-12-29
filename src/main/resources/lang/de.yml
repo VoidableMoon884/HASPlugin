@@ -1,0 +1,78 @@
+# HASPlugin Language File - Deutsch
+lang-version: 3
+
+# Steht in den Texten als %prefix%
+prefix: "[HAS]"
+
+no_permission: "\u00a7c%prefix% Du hast keine Berechtigung!"
+only_players: "\u00a7c%prefix% Nur Spieler k\u00f6nnen diesen Befehl nutzen!"
+not_enough_players: "\u00a7c%prefix% Es m\u00fcssen mindestens 2 Spieler online sein!"
+unknown_command: "\u00a7c%prefix% Unbekannter Befehl."
+
+game_start: "\u00a7a%prefix% Das Spiel startet! \u00a7e%seeker% \u00a7aist der Sucher!"
+game_stop: "\u00a7c%prefix% Das Spiel wurde abgebrochen."
+game_end_seeker_wins: "\u00a7c%prefix% \u00a7e%seeker% \u00a7chat alle gefunden!"
+game_end_hiders_win: "\u00a7a%prefix% Die Verstecker haben gewonnen!"
+auto_end_time_up: "\u00a7e%prefix% Die maximale Rundendauer ist abgelaufen! Die Verstecker gewinnen!"
+
+timer_set: "\u00a7a%prefix% Timer auf \u00a7e%time% Sekunden \u00a7agestellt."
+timer_add: "\u00a7a%prefix% \u00a7e%seconds% Sekunden \u00a7ahinzugef\u00fcgt. Neue Zeit: \u00a7e%time%s"
+timer_broadcast: "\u00a7e%prefix% Noch \u00a7c%time% \u00a7eSekunden!"
+timer_broadcast_one: "\u00a7e%prefix% Noch \u00a7c%time% \u00a7eSekunde!"
+timer_end: "\u00a7c%prefix% Die Zeit ist abgelaufen! Sucher darf jagen!"
+
+vote_cast: "\u00a7a%prefix% Du hast f\u00fcr Skip gevotet."
+vote_already: "\u00a7c%prefix% Du hast bereits gevotet."
+vote_not_all: "\u00a7e%prefix% %voted%/%required% Spieler haben gevotet."
+vote_success: "\u00a7c%prefix% Alle haben gevotet! Timer auf 5 Sekunden gesetzt."
+timer_under_5: "\u00a7c%prefix% Der Timer ist bereits unter 5 Sekunden."
+no_timer: "\u00a7c%prefix% Kein Timer l\u00e4uft gerade."
+no_game_running: "\u00a7c%prefix% Kein Spiel l\u00e4uft gerade."
+
+unvote_removed: "\u00a7a%prefix% Deine Stimme wurde zur\u00fcckgezogen."
+unvote_not_voted: "\u00a7c%prefix% Du hast noch nicht gevotet."
+unvote_too_late: "\u00a7c%prefix% Der Skip wurde bereits ausgel\u00f6st, unvote nicht mehr m\u00f6glich."
+
+select_usage: "\u00a7c%prefix% Benutze: /has select <Spieler|random>"
+player_selected: "\u00a7a%prefix% \u00a7e%player% \u00a7awurde als Sucher ausgew\u00e4hlt."
+player_not_found: "\u00a7c%prefix% Spieler nicht gefunden oder nicht online."
+selected_player_not_online: "\u00a7c%prefix% Der ausgew\u00e4hlte Spieler ist nicht mehr online."
+
+teleport_all: "\u00a7a%prefix% Alle Spieler wurden teleportiert."
+sound_played: "\u00a7a%prefix% Beep-Sound abgespielt."
+spectator_error: "\u00a7c%prefix% Spectator-Spieler k\u00f6nnen kein Beep ausl\u00f6sen."
+
+config_reload: "\u00a7a%prefix% Konfiguration und Sprache neu geladen."
+language_set: "\u00a7a%prefix% Sprache auf \u00a7e%language% \u00a7agestellt."
+select_language: "\u00a7c%prefix% Bitte eine Sprache angeben. Aktuell: %language%. Verf\u00fcgbar: %languages%"
+update_available: "\u00a7e%prefix% Update verf\u00fcgbar: v%version% \u2192 %link%"
+
+action_bar_time: "\u00a7a\u23f1 Gespielte Zeit: \u00a7f%time%"
+action_bar_time_max: "\u00a7a\u23f1 Gespielte Zeit: \u00a7f%time% \u00a77/ \u00a7e%max%"
+title_seeker_wins: "Sucher gewinnt!"
+title_seeker_wins_sub: "%seeker% hat alle gefunden!"
+title_hiders_win: "Verstecker gewinnen!"
+title_hiders_win_sub: "Der Sucher hat nicht alle gefunden!"
+
+maxtime_usage: "\u00a7c%prefix% Benutzung: /has maxtime set|add|remove <Minuten>"
+maxtime_set: "\u00a7a%prefix% Maximale Rundenzeit gesetzt auf: \u00a7e%time%"
+maxtime_off: "\u00a7a%prefix% Die maximale Rundenzeit ist jetzt deaktiviert."
+
+timer_add_usage: "\u00a7c%prefix% Benutzung: /has add <Sekunden>"
+wrong_number: "\u00a7c%prefix% Bitte eine positive Zahl angeben."
+
+# Neu in 3.1.0
+game_already_running: "\u00a7c%prefix% Es l\u00e4uft bereits ein Spiel."
+time_out_of_range: "\u00a7c%prefix% Bitte eine Zeit zwischen 1 und %max% Sekunden angeben."
+world_not_found: "\u00a7c%prefix% Die Welt '%world%' aus der config.yml wurde nicht gefunden."
+mid_game_join_spectator: "\u00a7e%prefix% Es l\u00e4uft gerade eine Runde. Du schaust bis zum Ende zu."
+seeker_left: "\u00a7c%prefix% Der Sucher hat das Spiel verlassen! Die Verstecker gewinnen!"
+vote_hiders_only: "\u00a7c%prefix% Nur Verstecker, die noch im Spiel sind, k\u00f6nnen voten."
+language_unknown: "\u00a7c%prefix% Die Sprache '%language%' gibt es nicht. Verf\u00fcgbar: %languages%"
+language_broken: "\u00a7c%prefix% Die Sprachdatei '%language%.yml' ist fehlerhaft und wurde nicht geladen. Der Fehler steht in der Konsole."
+language_not_saved: "\u00a7e%prefix% Sprache auf %language% gestellt, aber nur bis zum Neustart. Die config.yml konnte nicht gespeichert werden."
+board_usage_place: "\u00a7e/has board place \u00a77- Platziert ein Board an deiner Position"
+board_usage_remove: "\u00a7e/has board remove \u00a77- Entfernt das n\u00e4chste Board"
+board_placed: "\u00a7a%prefix% Leaderboard platziert!"
+board_removed: "\u00a7a%prefix% Leaderboard entfernt!"
+board_none: "\u00a7c%prefix% Kein Leaderboard in der N\u00e4he gefunden (max. 10 Bl\u00f6cke)."

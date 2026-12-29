@@ -1,0 +1,59 @@
+name: HasPlugin
+version: '${project.version}'
+main: de.vmoon.hasPlugin.HasPlugin
+# Aelteste unterstuetzte Version. Folia gibt es aktuell nur bis 26.3, mit '26.4' wuerde es dort nicht laden.
+api-version: '26.3'
+folia-supported: true
+description: A Hide-and-Seek Plugin for Paper, Purpur and Folia
+website: https://hasplugin.moonprojects-mc.de
+authors:
+  - VoidableMoon884
+
+permissions:
+  has.start:
+    description: Erlaubt das Starten eines Spiels (/has [time])
+    default: op
+  has.stop:
+    description: Erlaubt das Stoppen eines Spiels (/has stop)
+    default: op
+  has.skip:
+    description: Erlaubt das Skippen des Timers auf 5s (/has skip)
+    default: op
+  has.add:
+    description: Erlaubt das Hinzufuegen von Zeit (/has add <sek>)
+    default: op
+  has.addtime:
+    description: Alter Name von has.add, gibt weiterhin has.add
+    default: false
+    children:
+      has.add: true
+  has.select:
+    description: Erlaubt das manuelle Auswaehlen des Seekers (/has select)
+    default: op
+  has.vote:
+    description: Erlaubt das Abstimmen und Zurueckziehen eines Votes (/has vote, /has unvote)
+    default: true
+  has.beep:
+    description: Erlaubt das Abspielen eines Beep-Sounds (/has beep)
+    default: true
+  has.board:
+    description: Erlaubt das Platzieren/Entfernen von Leaderboards (/has board)
+    default: op
+  has.reload:
+    description: Erlaubt das Neuladen der Konfiguration (/has reload)
+    default: op
+  has.teleportall:
+    description: Erlaubt das Teleportieren aller Spieler (/has teleportall)
+    default: op
+  has.language:
+    description: Erlaubt das Aendern der Sprache (/has language)
+    default: op
+  has.version:
+    description: Zeigt die Plugin-Version an (/has version)
+    default: true
+  has.maxtime:
+    description: Erlaubt das Aendern der maximalen Rundenzeit (/has maxtime)
+    default: op
+  has.update-notify:
+    description: Erhaelt beim Joinen eine Benachrichtigung wenn ein Update verfuegbar ist
+    default: op

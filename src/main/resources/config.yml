@@ -1,0 +1,39 @@
+# HASPlugin Configuration
+# Do not change the 'config-version' value manually!
+config-version: 7
+
+language: en
+
+game:
+  # Versteckzeit in Sekunden (1 bis 3600)
+  default-time: 90
+  world: world
+  spawn:
+    x: 0.5
+    y: 64.0
+    z: 0.5
+  seeker-glowing: false
+  one-hit-kill: false
+  # Automatisches Rundenende nach einer bestimmten Zeit
+  auto-end:
+    enabled: false
+    # Maximale Rundendauer in Minuten (gilt nur fuer die Jagd-Phase)
+    max-duration-minutes: 10
+
+statistics:
+  enabled: false
+  mysql:
+    host: localhost
+    port: 3306
+    database: hasplugin_db
+    username: your_user
+    password: your_password
+    # DISABLED, PREFERRED, REQUIRED, VERIFY_CA oder VERIFY_IDENTITY
+    # PREFERRED verschluesselt, sobald der Datenbankserver es anbietet.
+    # Liegt die Datenbank auf einem anderen Server, besser REQUIRED oder VERIFY_IDENTITY nutzen.
+    ssl-mode: PREFERRED
+
+leaderboard:
+  # Statistik-Boards waehrend eines laufenden Spiels ausblenden
+  # Verhindert, dass Boards aktualisiert werden und lenkt nicht vom Spiel ab
+  hide-during-game: true

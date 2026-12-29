@@ -1,0 +1,78 @@
+# HASPlugin Language File - English
+lang-version: 3
+
+# Used as %prefix% in the messages
+prefix: "[HAS]"
+
+no_permission: "\u00a7c%prefix% You don't have permission!"
+only_players: "\u00a7c%prefix% Only players can use this command!"
+not_enough_players: "\u00a7c%prefix% At least 2 players must be online!"
+unknown_command: "\u00a7c%prefix% Unknown command."
+
+game_start: "\u00a7a%prefix% Game started! \u00a7e%seeker% \u00a7ais the seeker!"
+game_stop: "\u00a7c%prefix% The game was cancelled."
+game_end_seeker_wins: "\u00a7c%prefix% \u00a7e%seeker% \u00a7afound everyone!"
+game_end_hiders_win: "\u00a7a%prefix% The hiders won!"
+auto_end_time_up: "\u00a7e%prefix% Maximum round duration reached! The hiders win!"
+
+timer_set: "\u00a7a%prefix% Timer set to \u00a7e%time% seconds."
+timer_add: "\u00a7a%prefix% Added \u00a7e%seconds% seconds. New time: \u00a7e%time%s"
+timer_broadcast: "\u00a7e%prefix% \u00a7c%time% \u00a7eseconds remaining!"
+timer_broadcast_one: "\u00a7e%prefix% \u00a7c%time% \u00a7esecond remaining!"
+timer_end: "\u00a7c%prefix% Time is up! Seeker may hunt!"
+
+vote_cast: "\u00a7a%prefix% You voted to skip."
+vote_already: "\u00a7c%prefix% You already voted."
+vote_not_all: "\u00a7e%prefix% %voted%/%required% players voted."
+vote_success: "\u00a7c%prefix% Everyone voted! Timer set to 5 seconds."
+timer_under_5: "\u00a7c%prefix% Timer is already below 5 seconds."
+no_timer: "\u00a7c%prefix% No timer is running."
+no_game_running: "\u00a7c%prefix% No game is running."
+
+unvote_removed: "\u00a7a%prefix% Your vote has been withdrawn."
+unvote_not_voted: "\u00a7c%prefix% You haven't voted yet."
+unvote_too_late: "\u00a7c%prefix% The skip was already triggered, unvote no longer possible."
+
+select_usage: "\u00a7c%prefix% Usage: /has select <player|random>"
+player_selected: "\u00a7a%prefix% \u00a7e%player% \u00a7awas selected as seeker."
+player_not_found: "\u00a7c%prefix% Player not found or not online."
+selected_player_not_online: "\u00a7c%prefix% The selected player is no longer online."
+
+teleport_all: "\u00a7a%prefix% All players were teleported."
+sound_played: "\u00a7a%prefix% Beep sound played."
+spectator_error: "\u00a7c%prefix% Spectators cannot trigger a beep."
+
+config_reload: "\u00a7a%prefix% Config and language reloaded."
+language_set: "\u00a7a%prefix% Language set to \u00a7e%language%."
+select_language: "\u00a7c%prefix% Please specify a language. Current: %language%. Available: %languages%"
+update_available: "\u00a7e%prefix% Update available: v%version% \u2192 %link%"
+
+action_bar_time: "\u00a7a\u23f1 Time played: \u00a7f%time%"
+action_bar_time_max: "\u00a7a\u23f1 Time played: \u00a7f%time% \u00a77/ \u00a7e%max%"
+title_seeker_wins: "Seeker wins!"
+title_seeker_wins_sub: "%seeker% found everyone!"
+title_hiders_win: "Hiders win!"
+title_hiders_win_sub: "The seeker did not find everyone!"
+
+maxtime_usage: "\u00a7c%prefix% Usage: /has maxtime set|add|remove <minutes>"
+maxtime_set: "\u00a7a%prefix% Maximum round time set to: \u00a7e%time%"
+maxtime_off: "\u00a7a%prefix% The maximum round time is now disabled."
+
+timer_add_usage: "\u00a7c%prefix% Usage: /has add <seconds>"
+wrong_number: "\u00a7c%prefix% Please enter a positive number."
+
+# New in 3.1.0
+game_already_running: "\u00a7c%prefix% A game is already running."
+time_out_of_range: "\u00a7c%prefix% Please enter a time between 1 and %max% seconds."
+world_not_found: "\u00a7c%prefix% The world '%world%' from config.yml was not found."
+mid_game_join_spectator: "\u00a7e%prefix% A round is in progress. You are spectating until it ends."
+seeker_left: "\u00a7c%prefix% The seeker left the game! The hiders win!"
+vote_hiders_only: "\u00a7c%prefix% Only hiders who are still in the game can vote."
+language_unknown: "\u00a7c%prefix% The language '%language%' does not exist. Available: %languages%"
+language_broken: "\u00a7c%prefix% The language file '%language%.yml' contains an error and was not loaded. See the console for details."
+language_not_saved: "\u00a7e%prefix% Language set to %language%, but only until the next restart. The config.yml could not be saved."
+board_usage_place: "\u00a7e/has board place \u00a77- Places a board at your position"
+board_usage_remove: "\u00a7e/has board remove \u00a77- Removes the nearest board"
+board_placed: "\u00a7a%prefix% Leaderboard placed!"
+board_removed: "\u00a7a%prefix% Leaderboard removed!"
+board_none: "\u00a7c%prefix% No leaderboard found nearby (max. 10 blocks)."
