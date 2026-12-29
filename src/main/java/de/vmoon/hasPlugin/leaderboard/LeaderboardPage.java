@@ -2,10 +2,10 @@ package de.vmoon.hasPlugin.leaderboard;
 
 public enum LeaderboardPage {
     WINS("\uD83C\uDFC6 Wins", "(seeker_wins + hider_wins)"),
-    KILLS("\u2694\uFE0F Kills", "kills"),
+    KILLS("\u2694 Kills", "kills"),
     DEATHS("\uD83D\uDC80 Deaths", "deaths"),
     GAMES("\uD83C\uDFAE Games", "games_played"),
-    PLAYTIME("\u23F1\uFE0F Playtime", "total_playtime_seconds");
+    PLAYTIME("\u23F1 Playtime", "total_playtime_seconds");
 
     private final String title;
     private final String column;

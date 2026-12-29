@@ -20,6 +20,7 @@ Ein Hide-and-Seek Plugin fuer **Paper**, **Purpur** (26.4.1) und **Folia** (26.3
 - Leaderboard "Wins" zeigt Gesamtsiege (Seeker-Wins + Hider-Wins)
 - Mehrsprachig (Deutsch & Englisch), Standardsprache Englisch
 - Laeuft auf Paper, Purpur und Folia (RegionScheduler, EntityScheduler)
+- Felder koennen nicht von Spielern oder Mobs zertrampelt werden (abschaltbar)
 - Automatische Config-Migration: fehlende Keys werden ergaenzt, eigene Werte bleiben erhalten
 
 ---
@@ -47,6 +48,7 @@ game:
     z: 0.5
   seeker-glowing: false   # Sucher leuchtet waehrend Versteckphase
   one-hit-kill: false     # Schwert toetet mit einem Treffer
+  protect-farmland: true  # Spieler und Mobs koennen keine Felder zertrampeln
   auto-end:
     enabled: false        # Runde endet automatisch nach max-duration-minutes
     max-duration-minutes: 10
@@ -90,6 +92,7 @@ statistics:
 | `/has language <de\|en>` | `has.language` | Aendert die Sprache (wird gespeichert) |
 | `/has teleportall` | `has.teleportall` | Teleportiert alle Spieler zum Spawn |
 | `/has version` | `has.version` | Zeigt die Plugin-Version an |
+| `/has help` | `has.help` | Zeigt eine Anleitung zu allen Befehlen, die du benutzen darfst |
 
 ---
 
@@ -110,6 +113,7 @@ statistics:
 | `has.language` | OP | Sprache aendern |
 | `has.maxtime` | OP | Maximale Rundenzeit aendern |
 | `has.version` | Alle | Version anzeigen |
+| `has.help` | Alle | Hilfe anzeigen |
 
 ---
 
@@ -131,7 +135,7 @@ Leaderboards werden als physische ArmorStand-Displays in der Welt platziert:
 ## Spielablauf
 
 1. Admin startet das Spiel mit `/has` oder `/has 120` (fuer 120 Sekunden Versteckzeit)
-2. Ein zufaelliger Spieler wird als **Seeker** ausgewaehlt (oder manuell via `/has select`)
+2. Ein zufaelliger Spieler wird als **Seeker** ausgewaehlt. Bei mehr als zwei Spielern nie derselbe zweimal hintereinander. `/has select` legt den Seeker nur fuer die naechste Runde fest
 3. Der Seeker erhaelt **Blindheit** und darf sich nicht bewegen - die Hider verstecken sich
 4. Nach Ablauf der Zeit darf der Seeker **jagen** - er erhaelt ein Schwert und einen Bogen
 5. Das Spiel endet, wenn **alle Hider gefunden** wurden (Seeker gewinnt) oder der **Seeker stirbt** (Hider gewinnen)

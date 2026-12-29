@@ -134,6 +134,7 @@ public class ConfigManager {
     public double  getSpawnZ()                     { return config.getDouble("game.spawn.z", 0); }
     public boolean isSeekerGlowingEnabled()        { return config.getBoolean("game.seeker-glowing", false); }
     public boolean isOneHitKillEnabled()           { return config.getBoolean("game.one-hit-kill", false); }
+    public boolean isFarmlandProtected()           { return config.getBoolean("game.protect-farmland", true); }
     public boolean isAutoEndEnabled()              { return config.getBoolean("game.auto-end.enabled", false); }
     public int     getAutoEndMinutes()             { return Math.clamp(config.getInt("game.auto-end.max-duration-minutes", 10), 0, MAX_AUTO_END_MINUTES); }
     public boolean isLeaderboardHideDuringGame()   { return config.getBoolean("leaderboard.hide-during-game", true); }

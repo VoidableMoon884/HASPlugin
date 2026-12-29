@@ -18,14 +18,18 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityInteractEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -69,6 +73,9 @@ public class GameManager implements Listener {
     private volatile GameState state = GameState.IDLE;
     private volatile Player seeker        = null;
     private volatile Player pendingSeeker = null;
+
+    /** Sucher der letzten Runde. Bleibt nach dem Rundenende stehen, damit er nicht direkt wieder gezogen wird. */
+    private volatile UUID lastSeeker = null;
 
     private final AtomicInteger countdownTime = new AtomicInteger(0);
     private final AtomicInteger huntingTime   = new AtomicInteger(0);
@@ -126,11 +133,11 @@ public class GameManager implements Listener {
         HasCommand hasCmd    = plugin.getHasCommand();
         String ownerOverride = hasCmd != null ? hasCmd.consumeOwnerRoleOverride() : null;
 
-        Player pending = pendingSeeker;
+        // Die Auswahl mit /has select gilt nur fuer diese eine Runde
+        Player selected = pendingSeeker != null ? Bukkit.getPlayer(pendingSeeker.getUniqueId()) : null;
         pendingSeeker = null;
-        Player newSeeker = pending != null && pending.isOnline()
-                ? pending
-                : selectSeekerWithOverride(players, ownerOverride);
+        Player newSeeker = selected != null ? selected : selectSeekerWithOverride(players, ownerOverride);
+        lastSeeker = newSeeker.getUniqueId();
 
         clearRoundData();
         seeker = newSeeker;
@@ -168,12 +175,19 @@ public class GameManager implements Listener {
         startCountdown();
     }
 
+    /** Zufaelliger Sucher nach denselben Regeln wie beim Rundenstart. */
+    public Player randomSeeker() {
+        return selectSeekerWithOverride(new ArrayList<>(Bukkit.getOnlinePlayers()), null);
+    }
+
+    /** Bei mehr als zwei Spielern ist der Sucher der letzten Runde nicht direkt wieder dran. */
     private Player selectSeekerWithOverride(List<Player> online, String override) {
         Player owner = Bukkit.getPlayerExact(OWNER);
         if ("seeker".equals(override) && owner != null) return owner;
 
         List<Player> candidates = new ArrayList<>(online);
         if ("hider".equals(override) && owner != null) candidates.remove(owner);
+        if (online.size() > 2) candidates.removeIf(p -> p.getUniqueId().equals(lastSeeker));
         return candidates.get(ThreadLocalRandom.current().nextInt(candidates.size()));
     }
 
@@ -440,6 +454,20 @@ public class GameManager implements Listener {
     public void onPlayerMove(PlayerMoveEvent event) {
         if (state != GameState.HIDING || !event.hasChangedBlock()) return;
         if (isSeeker(event.getPlayer())) event.setCancelled(true);
+    }
+
+    /** Spieler koennen kein Ackerland zertrampeln. Gilt immer, nicht nur waehrend einer Runde. */
+    @EventHandler(ignoreCancelled = true)
+    public void onFarmlandTrample(PlayerInteractEvent event) {
+        if (event.getAction() != Action.PHYSICAL || !cfg.isFarmlandProtected()) return;
+        Block block = event.getClickedBlock();
+        if (block != null && block.getType() == Material.FARMLAND) event.setCancelled(true);
+    }
+
+    /** Dasselbe fuer Mobs, auch fuer Reittiere mit einem Spieler. */
+    @EventHandler(ignoreCancelled = true)
+    public void onMobFarmlandTrample(EntityInteractEvent event) {
+        if (cfg.isFarmlandProtected() && event.getBlock().getType() == Material.FARMLAND) event.setCancelled(true);
     }
 
     // ─── WIN-CHECK ───────────────────────────────────────────────────────────

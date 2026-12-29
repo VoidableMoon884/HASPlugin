@@ -9,7 +9,6 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 import java.util.stream.Collectors;
 
 public class SelectCommand implements SubCommand {
@@ -38,8 +37,7 @@ public class SelectCommand implements SubCommand {
         Player chosen;
 
         if (target.equalsIgnoreCase("random")) {
-            List<Player> online = new ArrayList<>(Bukkit.getOnlinePlayers());
-            chosen = online.get(new Random().nextInt(online.size()));
+            chosen = plugin.getGameManager().randomSeeker();
         } else {
             chosen = Bukkit.getPlayerExact(target);
             if (chosen == null || !chosen.isOnline()) {

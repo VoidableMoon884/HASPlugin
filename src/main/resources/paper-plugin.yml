@@ -48,6 +48,9 @@ permissions:
   has.language:
     description: Erlaubt das Aendern der Sprache (/has language)
     default: op
+  has.help:
+    description: Zeigt die Hilfe zu den eigenen Befehlen an (/has help)
+    default: true
   has.version:
     description: Zeigt die Plugin-Version an (/has version)
     default: true

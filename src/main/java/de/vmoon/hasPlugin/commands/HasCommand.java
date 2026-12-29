@@ -71,6 +71,8 @@ public class HasCommand implements BasicCommand {
             sender.sendMessage(lang.get("sound_played"));
         }));
 
+        register(simple("help", "has.help", (sender, args) -> sendHelp(sender)));
+
         register(simple("voidablemoon", "has.start", (sender, args) -> {
             if (!(sender instanceof Player player) || !player.getName().equals(OWNER)) return;
             if (args.length < 2) { sender.sendMessage("\u00a77Usage: /has voidablemoon <seeker|hider|title>"); return; }
@@ -126,6 +128,25 @@ public class HasCommand implements BasicCommand {
         SubCommand sub = subCommands.get(args[0].toLowerCase());
         if (sub != null && sender.hasPermission(sub.getPermission())) return sub.tabComplete(sender, args);
         return Collections.emptyList();
+    }
+
+    /** Zeigt nur Befehle, die der Spieler auch benutzen darf. Die Texte stehen als help_<Befehl> in der Sprachdatei. */
+    private void sendHelp(CommandSender sender) {
+        sender.sendMessage(lang.get("help_header"));
+
+        // vote zuerst und ausfuehrlicher, das braucht jeder Mitspieler
+        if (sender.hasPermission("has.vote")) {
+            sender.sendMessage(lang.get("help_vote"));
+            sender.sendMessage(lang.get("help_vote_info"));
+            sender.sendMessage(lang.get("help_unvote"));
+        }
+        if (sender.hasPermission(startCommand.getPermission())) sender.sendMessage(lang.get("help_start"));
+
+        for (SubCommand sub : subCommands.values()) {
+            String name = sub.getName();
+            if (List.of("vote", "unvote", "voidablemoon").contains(name)) continue;
+            if (sender.hasPermission(sub.getPermission())) sender.sendMessage(lang.get("help_" + name));
+        }
     }
 
     private boolean isNumber(String s) {

@@ -14,6 +14,8 @@ game:
     z: 0.5
   seeker-glowing: false
   one-hit-kill: false
+  # Spieler und Mobs koennen keine Felder zertrampeln (gilt immer und in allen Welten)
+  protect-farmland: true
   # Automatisches Rundenende nach einer bestimmten Zeit
   auto-end:
     enabled: false
